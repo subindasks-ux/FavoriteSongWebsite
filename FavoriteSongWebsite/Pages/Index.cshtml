@@ -1,0 +1,70 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<style>
+    body {
+    background-color: lightyellow;
+    font-family: Arial, sans-serif;
+    }
+
+    #title {
+    color: darkblue;
+    font-size: 40px;
+    }
+
+    #box {
+    width: 60px;
+    height: 60px;
+    background-color: red;
+    position: relative;
+    margin-top: 20px;
+    }
+</style>
+
+<div class="text-center">
+    <h1 id="title">My Favorite Song Website</h1>
+
+    <p>Welcome to my website!</p>
+
+    <iframe width="560" height="315"
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            title="YouTube video player"
+            frameborder="0"
+            allowfullscreen>
+    </iframe>
+
+    <br /><br />
+
+    <button onclick="changeColor()">Change Background Color</button>
+
+    <br /><br />
+
+    <button onclick="moveBox()">Start Animation</button>
+
+    <div id="box"></div>
+</div>
+
+<script>
+    function changeColor() {
+    document.body.style.backgroundColor = "lightblue";
+    }
+
+    function moveBox() {
+    let box = document.getElementById("box");
+    let pos = 0;
+
+    let id = setInterval(frame, 10);
+
+    function frame() {
+    if (pos >= 300) {
+    clearInterval(id);
+    } else {
+    pos++;
+    box.style.left = pos + "px";
+    }
+    }
+    }
+</script>
